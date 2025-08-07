@@ -8,7 +8,7 @@ export const createTodo = mutation({
     await ctx.db.insert("todos", {
       text: args.text,
       completed: false,
-    //   createdAt: Date.now(),
+      //   createdAt: Date.now(),
     });
   },
 });
@@ -17,10 +17,7 @@ export const createTodo = mutation({
 export const getTodos = query({
   args: {},
   handler: async (ctx) => {
-    return await ctx.db
-      .query("todos")
-      .order("desc")
-      .collect();
+    return await ctx.db.query("todos").order("desc").collect();
   },
 });
 
@@ -40,5 +37,15 @@ export const deleteTodo = mutation({
   args: { id: v.id("todos") },
   handler: async (ctx, args) => {
     await ctx.db.delete(args.id);
+  },
+});
+
+// ✅ update a todo
+export const updateTodo = mutation({
+  args: { id: v.id("todos"), text: v.string() },
+  handler: async (ctx, args) => {
+    await ctx.db.patch(args.id, {
+      text: args.text,
+    });
   },
 });

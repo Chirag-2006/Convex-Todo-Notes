@@ -12,9 +12,10 @@ interface TodoListProps {
   todos: Todo[];
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
+  onEdit: (id: string, newTitle: string) => void;
 }
 
-export default function TodoList({ todos, onToggle, onDelete }: TodoListProps) {
+export default function TodoList({ todos, onToggle, onDelete,onEdit }: TodoListProps) {
   if (todos.length === 0) {
     return <p className="text-gray-500">No todos yet. Add one above!</p>;
   }
@@ -29,6 +30,7 @@ export default function TodoList({ todos, onToggle, onDelete }: TodoListProps) {
           completed={todo.completed}
           onToggle={onToggle}
           onDelete={onDelete}
+           onEdit={onEdit}
         />
       ))}
     </ul>
