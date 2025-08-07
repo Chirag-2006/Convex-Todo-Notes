@@ -6,12 +6,20 @@ import { useState } from "react";
 import TodoList from "@/components/todos/TodoList";
 import TodoForm from "@/components/todos/TodoForm";
 
+import NoteList from "@/components/notes/NoteList";
+import NoteForm from "@/components/notes/NoteForm";
+
 export default function Home() {
   const todos = useQuery(api.todos.getTodos) || [];
   const createTodo = useMutation(api.todos.createTodo);
   const toggleTodo = useMutation(api.todos.toggleTodo);
   const deleteTodo = useMutation(api.todos.deleteTodo);
   const updateTodo = useMutation(api.todos.updateTodo);
+
+  const notes = useQuery(api.notes.getNotes) || [];
+  const createNote = useMutation(api.notes.createNote);
+  const updateNote = useMutation(api.notes.updateNote);
+  const deleteNote = useMutation(api.notes.deleteNote);
 
   const [text, setText] = useState("");
 
@@ -26,6 +34,15 @@ export default function Home() {
     await updateTodo({ id, text: newText });
   };
 
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
+
+  const handleNoteAdd = async () => {
+    if (!title.trim() || !content.trim()) return;
+    await createNote({ title, content });
+    setTitle("");
+    setContent("");
+  };
   return (
     <main className="max-w-xl mx-auto py-10 px-4 space-y-6">
       <h1 className="text-3xl font-bold">Todo List ✅</h1>
@@ -37,6 +54,21 @@ export default function Home() {
         onToggle={(id) => toggleTodo({ id })}
         onDelete={(id) => deleteTodo({ id })}
         onEdit={handleUpdate} // ⬅️ updated to pass new text also
+      />
+
+      <h1 className="text-3xl font-bold">Notes List ✅</h1>
+
+      <NoteForm
+        title={title}
+        content={content}
+        setTitle={setTitle}
+        setContent={setContent}
+        onSubmit={handleNoteAdd}
+      />
+      <NoteList
+        notes={notes}
+        onDelete={(id) => deleteNote({ id })}
+        onUpdate={(id, title, content) => updateNote({ id, title, content })}
       />
     </main>
   );

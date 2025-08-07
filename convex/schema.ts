@@ -7,4 +7,8 @@ export default defineSchema({
     completed: v.boolean(),
     // createdAt: v.number(), // timestamp (Date.now())
   }),
+  notes: defineTable({
+    title: v.string(),
+    content: v.string(),
+  }),
 });

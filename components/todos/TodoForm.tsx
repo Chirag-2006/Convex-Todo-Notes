@@ -23,7 +23,7 @@ export default function TodoForm({ text, setText, onSubmit }: TodoFormProps) {
         onChange={(e) => setText(e.target.value)}
         placeholder="Enter a todo..."
       />
-      <Button type="submit">Add</Button>
+      <Button type="submit">Add Todo</Button>
     </form>
   );
 }
