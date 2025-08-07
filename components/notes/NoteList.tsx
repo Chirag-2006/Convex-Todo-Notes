@@ -2,7 +2,7 @@
 
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Pencil, Trash } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
@@ -33,7 +33,7 @@ function NoteItem({ note, onDelete, onUpdate }) {
   };
 
   return (
-    <Card className="p-4 space-y-2">
+    <Card className="p-4 gap-3">
       {isEditing ? (
         <>
           <Input value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -57,8 +57,8 @@ function NoteItem({ note, onDelete, onUpdate }) {
               className="cursor-pointer"
               onClick={() => setIsEditing(true)}
             />
-            <Trash
-              className="cursor-pointer"
+            <Trash2
+              className="cursor-pointer text-red-500"
               onClick={() => onDelete(note._id)}
             />
           </div>

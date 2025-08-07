@@ -44,32 +44,39 @@ export default function Home() {
     setContent("");
   };
   return (
-    <main className="max-w-xl mx-auto py-10 px-4 space-y-6">
-      <h1 className="text-3xl font-bold">Todo List ✅</h1>
+    <main className="max-w-5xl mx-auto py-10 px-4  ">
+      <div className="flex justify-between  gap-4">
+        <div className="w-full space-y-6">
+          <h1 className="text-3xl font-bold">Todo List ✅</h1>
 
-      <TodoForm text={text} setText={setText} onSubmit={handleAdd} />
+          <TodoForm text={text} setText={setText} onSubmit={handleAdd} />
 
-      <TodoList
-        todos={todos}
-        onToggle={(id) => toggleTodo({ id })}
-        onDelete={(id) => deleteTodo({ id })}
-        onEdit={handleUpdate} // ⬅️ updated to pass new text also
-      />
+          <TodoList
+            todos={todos}
+            onToggle={(id) => toggleTodo({ id })}
+            onDelete={(id) => deleteTodo({ id })}
+            onEdit={handleUpdate} // ⬅️ updated to pass new text also
+          />
+        </div>
+        <div className=" w-full  space-y-6">
+          <h1 className="text-3xl font-bold">Notes List ✅</h1>
 
-      <h1 className="text-3xl font-bold">Notes List ✅</h1>
-
-      <NoteForm
-        title={title}
-        content={content}
-        setTitle={setTitle}
-        setContent={setContent}
-        onSubmit={handleNoteAdd}
-      />
-      <NoteList
-        notes={notes}
-        onDelete={(id) => deleteNote({ id })}
-        onUpdate={(id, title, content) => updateNote({ id, title, content })}
-      />
+          <NoteForm
+            title={title}
+            content={content}
+            setTitle={setTitle}
+            setContent={setContent}
+            onSubmit={handleNoteAdd}
+          />
+          <NoteList
+            notes={notes}
+            onDelete={(id) => deleteNote({ id })}
+            onUpdate={(id, title, content) =>
+              updateNote({ id, title, content })
+            }
+          />
+        </div>
+      </div>
     </main>
   );
 }
